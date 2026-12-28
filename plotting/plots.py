@@ -644,6 +644,7 @@ def plot_statetrans_filters_separate(orig_weights, data_config, input_list, inpu
 
         n_inputs_z_ = len(input_list)
         weights_z_ = weights[z_]    # (5, 7, 450)
+        weights_z_ = weights[z_] - weights[z_, z_]    # (5, 7, 450); each "to" filter minus the stay filter of z_
         print("weights_z_.shape", weights_z_.shape)
         fig, axs = plt.subplots(2, n_inputs_z_-2, figsize=(3 * (n_inputs_z_-2), 3+3), sharey=sharey)  # Split in 2 rows
 
@@ -714,6 +715,7 @@ def plot_statetrans_filters_separate_individual(orig_weights, data_config, input
         print("State", z_+1)
 
         weights_z_ = weights[z_]    # (5, 7, 450)
+        weights_z_ = weights[z_] - weights[z_, z_]    # (5, 7, 450); each "to" filter minus the stay filter of z_
 
         stim = 0
         for __ in input_list:
@@ -767,6 +769,8 @@ def plot_statetrans_filter_amplitudes(orig_weights, data_config, input_list, inp
         print("State", z_ + 1)
 
         weights_z_ = weights[z_]
+        weights_z_ = weights[z_] - weights[z_, z_]    # (5, 7, 450); each "to" filter minus the stay filter of z_
+
         zi = 0
         for z in range(num_states):    # To State z
             if z == z_:
@@ -1295,6 +1299,40 @@ def plot_state_dwell_times(dwell_times_z, num_states, effective_fps, title='', s
 
     plt.tight_layout()
     if savefig: fig.savefig(os.path.join(fig_dir, f'state_dwell_times.pdf'),
+                            bbox_inches='tight', dpi=300, transparent=True)
+    if display: plt.show()
+    plt.close()
+    return
+
+
+def plot_state_dwell_times_logy(dwell_times_z, num_states, effective_fps, max_s=5, min_count=5,
+                                title='', savefig=False, fig_dir=None, display=True):
+    """Probability of each dwell length on a log y-axis, as in Calhoun et al. (2019).
+    An exponential distribution is a straight line; a slope that flattens over time means a heavy tail.
+    Dwell lengths seen fewer than min_count times are not drawn, so single rare visits don't form a false plateau."""
+    fig = plt.figure(figsize=(7, 4))
+    ax = plt.gca()
+
+    for z in range(num_states):
+        n_bins = np.rint(dwell_times_z[z]).astype(int)                  # dwell lengths in bins
+        d = n_bins / effective_fps                                       # in seconds
+        print(f"State {z + 1}: mean = {np.mean(d)*1000:.2f} ms, SD = {np.std(d)*1000:.2f} ms, "
+              f"median = {np.median(d)*1000:.2f} ms, visits > 1 s = {100 * np.mean(d > 1):.2f}%, "
+              f"time in visits > 1 s = {100 * d[d > 1].sum() / d.sum():.1f}%")
+        counts = np.bincount(n_bins)
+        keep = counts >= min_count
+        ax.plot(np.flatnonzero(keep) / effective_fps, counts[keep] / len(n_bins),
+                color=COLORS[z], linewidth=3)
+
+    ax.set_yscale('log')
+    ax.set_ylim(top=1)
+    ax.set_xlim(0, max_s)
+    plt.xlabel("Dwell time (s)")
+    plt.ylabel("p(state)")
+    plt.title(title or "State residency")
+
+    plt.tight_layout()
+    if savefig: fig.savefig(os.path.join(fig_dir, f'state_dwell_times_logy.pdf'),
                             bbox_inches='tight', dpi=300, transparent=True)
     if display: plt.show()
     plt.close()

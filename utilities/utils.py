@@ -474,6 +474,8 @@ def generate_figures(model_dir, savefig=True, display=False, override_fig_dir=Fa
         plots.plot_empirical_occupancy(z_seqs, model_config, title='', savefig=savefig, fig_dir=fig_dir, display=display)
         plots.plot_state_dwell_times(calc_dwell_times_by_z(z_seqs, num_states), num_states, effective_fps,
                                      savefig=savefig, fig_dir=dists_fig_dir, display=display)
+        plots.plot_state_dwell_times_logy(calc_dwell_times_by_z(z_seqs, num_states), num_states, effective_fps,
+                                             savefig=savefig, fig_dir=dists_fig_dir, display=display)
 
         padded_arrays, n_le = pad_to_equal_length(model_ckp['train_data']['train_state_probs'])
         # print("padded_arrays", padded_arrays.shape)
@@ -564,9 +566,9 @@ def generate_state_filters(model_dir, savefig=True, display=False):
     input_mask_by_statetrans = data_config['input_mask_by_emission'][0]
     input_list = ['mFV', 'mLS', 'mfDist', 'fmAng_cos', 'pulse_i', 'sine_i', 'tap2']
 
-    # plots.plot_statetrans_filters_separate(reg_weights, data_config, input_list, input_mask_by_statetrans, input_labels, filesuffix='allstates', sharey=True, savefig=savefig, fig_dir=state_fig_dir, display=display)
+    plots.plot_statetrans_filters_separate(reg_weights, data_config, input_list, input_mask_by_statetrans, input_labels, filesuffix='allstates', sharey=True, savefig=savefig, fig_dir=state_fig_dir, display=display)
     plots.plot_statetrans_filters_separate_individual(reg_weights, data_config, input_list, input_mask_by_statetrans, input_labels, filesuffix='allstates', sharey=True, savefig=savefig, fig_dir=state_fig_dir_ind, display=display)
-    # plots.plot_statetrans_filter_amplitudes(reg_weights, data_config, input_list, input_mask_by_statetrans, input_labels, prefix='allstates', savefig=savefig, fig_dir=state_fig_dir, display=display)
+    plots.plot_statetrans_filter_amplitudes(reg_weights, data_config, input_list, input_mask_by_statetrans, input_labels, prefix='allstates', savefig=savefig, fig_dir=state_fig_dir, display=display)
     return
 
 
