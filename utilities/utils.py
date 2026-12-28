@@ -806,6 +806,7 @@ def generate_state_traces(model_dir, dataset='wt', savefig=True, display=False):
     os.makedirs(state_traces_dir, exist_ok=True)
 
     if dataset == 'wt':
+        # smoothed_track_data generated using extract_data_from_h5.py script
         smoothed_track_data = joblib.load('../data/wt/smoothed_track_data_81_jan1.pkl')
     elif dataset == 'wt_fred':
         smoothed_track_data = joblib.load('../data/wt_fred/smoothed_track_data_11_jan1.pkl')

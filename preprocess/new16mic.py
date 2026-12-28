@@ -7,7 +7,7 @@ from preprocess import preproc_utils
 from preprocess.preproc_utils import h5read
 
 
-class FRED_DATA:
+class MIC16_DATA:
 
     # data and rig constants
     fps = 60
@@ -36,14 +36,14 @@ class FRED_DATA:
 
     @staticmethod
     def get_copulation_frame(session_path):
-        session = FRED_DATA.get_session_name(session_path)
-        cop_frame = FRED_DATA.copulation_frame_idxs.get(session, None)
+        session = MIC16_DATA.get_session_name(session_path)
+        cop_frame = MIC16_DATA.copulation_frame_idxs.get(session, None)
         print("Getting copulation frame:", session, "cop_frame=", cop_frame)
         return cop_frame
 
     @staticmethod
     def get_copulation_bool_from_session(session, session_len):
-        return session in FRED_DATA.copulation_frame_idxs
+        return session in MIC16_DATA.copulation_frame_idxs
 
     @staticmethod
     def get_circle_estimator_helper(trxM=None, trxF=None):
@@ -52,7 +52,7 @@ class FRED_DATA:
     @staticmethod
     def get_session_paths():
         # return sorted(list(glob.glob("/Volumes/murthy/usingla/fred_wt_data/**/**/000000.mp4.inference.000_000000.analysis.h5")))
-        return sorted(list(glob.glob('/Volumes/fileset-mmurthy/usingla/fred_data/**/**/000000.mp4.inference.000_000000.analysis.h5')))
+        return sorted(list(glob.glob('/Volumes/fileset-mmurthy/usingla/mic16_dataset/**/**/000000.mp4.inference.000_000000.analysis.h5')))
 
     @staticmethod
     def get_all_song(expt_path):
@@ -87,7 +87,7 @@ class FRED_DATA:
     @staticmethod
     def get_all_individual_song(expt_path):
         """TODO: Locate individual song elements for new16mic data"""
-        return FRED_DATA.get_all_song(expt_path)
+        return MIC16_DATA.get_all_song(expt_path)
 
     @staticmethod
     def get_tap_feature(expt_path, cop_start_frame, mTrx=None, fTrx=None, fTheta=None):

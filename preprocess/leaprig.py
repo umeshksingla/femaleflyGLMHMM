@@ -8,7 +8,7 @@ from preprocess import preproc_utils
 from preprocess.trig_avg_utils import split_name, mech_feature_list
 
 
-class WT_DATA:
+class GOLD_DATA:
 
     # data and rig constants
     fps = 150
@@ -111,8 +111,8 @@ class WT_DATA:
     @staticmethod
     def get_tap_feature(expt_path=None, cop_start_frame=None, mTrx=None, fTrx=None):
         d = dict()
-        # d['tap'] = tactile_features.compute_mechanical_features_v1(mTrx, fTrx, WT_DATA.get_fly_nodes())['touch']
-        tap_feat = tactile_features.compute_mechanical_features_v2(mTrx, fTrx, WT_DATA.get_fly_nodes())
+        # d['tap'] = tactile_features.compute_mechanical_features_v1(mTrx, fTrx, GOLD_DATA.get_fly_nodes())['touch']
+        tap_feat = tactile_features.compute_mechanical_features_v2(mTrx, fTrx, GOLD_DATA.get_fly_nodes())
         d['tap2'] = tap_feat['tapClosestDist'] <= 0.0  # unsigned tap
         # d['tap2_directed'] = (tap_feat['tapClosestDist'] <= 0.0) * np.sign(tap_feat['tapClosestAng'])  # signed tap
         return d
@@ -144,7 +144,7 @@ class WT_DATA:
         # This can also be used to retain only spike-kind taps
 
 
-class AC_BOTH(WT_DATA):
+class AC_BOTH(GOLD_DATA):
     dataset = 'ac_both'
 
     @staticmethod
@@ -152,7 +152,7 @@ class AC_BOTH(WT_DATA):
         return list(glob.glob('/Volumes/murthy/usingla/gold_dataset/ac_both/h5/*.h5'))
 
 
-class BLIND_BOTH(WT_DATA):
+class BLIND_BOTH(GOLD_DATA):
     dataset = 'blind_both'
 
     @staticmethod

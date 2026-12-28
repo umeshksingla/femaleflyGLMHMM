@@ -10,7 +10,7 @@ import numpy as np
 from collections import OrderedDict
 import matplotlib.pyplot as plt
 
-from leaprig import WT_DATA
+from leaprig import GOLD_DATA
 from preprocess.get_designmatrix import create_x_and_y_windows
 from preprocess.colors import *
 
@@ -186,7 +186,7 @@ def extract_female(source):
     data_config = {}
 
     sessions_features = joblib.load('../data/wt/sessions_features_74_sep5.pkl')
-    datacls = WT_DATA
+    datacls = GOLD_DATA
 
     fps = sessions_features.get('fps', datacls.fps)
     data_config['source'] = source

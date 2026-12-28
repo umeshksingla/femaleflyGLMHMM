@@ -1602,8 +1602,8 @@ def plot_trajectories_statewise(model_ckp, model_config, data_config, batch, pre
 
 
 def plot_traces_session(fTrx, mTrx, intervals, z, output_path=None, title=None, savefig=None, display=False):
-    from preprocess.leaprig import WT_DATA
-    DATA = WT_DATA
+    from preprocess.leaprig import GOLD_DATA
+    DATA = GOLD_DATA
 
     fly_nodes = DATA.get_fly_nodes()
 

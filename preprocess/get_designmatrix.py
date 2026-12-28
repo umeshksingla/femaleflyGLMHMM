@@ -22,8 +22,8 @@ import matplotlib.pyplot as plt
 
 from preprocess.preproc_utils import safe_zscore
 from preprocess.preproc_utils import halfgaussian_filter
-from preprocess.leaprig import WT_DATA, AC_BOTH, BLIND_BOTH
-from preprocess.new16mic import FRED_DATA
+from preprocess.leaprig import GOLD_DATA, AC_BOTH, BLIND_BOTH
+from preprocess.new16mic import MIC16_DATA
 
 
 def transform_single_input(inp, basis, input_raw_each_dim):
@@ -689,10 +689,10 @@ def extract_male(source):
 
     if source == 'wt':
         sessions_features = joblib.load('../../data/wt/sessions_features_81_jan1.pkl')
-        datacls = WT_DATA
+        datacls = GOLD_DATA
     elif source == 'wt_fred':
         sessions_features = joblib.load('../../data/wt_fred/sessions_features_11_jan1.pkl')
-        datacls = FRED_DATA
+        datacls = MIC16_DATA
     else:
         raise Exception('Wrong data source.')
 
@@ -756,7 +756,7 @@ def extract_female(source, shuffle_inputs=False):
 
     if source == 'wt':
         sessions_features = joblib.load('../../data/wt/sessions_features_81_jan1.pkl')
-        datacls = WT_DATA
+        datacls = GOLD_DATA
     elif source == 'ac_both':
         sessions_features = joblib.load('../../data/ac_both/sessions_features_31_jan1.pkl')
         datacls = AC_BOTH
@@ -765,7 +765,7 @@ def extract_female(source, shuffle_inputs=False):
         datacls = AC_BOTH
     elif source == 'wt_fred':
         sessions_features = joblib.load('../../data/wt_fred/sessions_features_11_jan1.pkl')
-        datacls = FRED_DATA
+        datacls = MIC16_DATA
     else:
         raise Exception('Wrong data source.')
 

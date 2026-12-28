@@ -9,8 +9,8 @@ import numpy as np
 import os
 import time
 
-from preprocess.leaprig import WT_DATA, AC_BOTH, BLIND_BOTH
-from preprocess.new16mic import FRED_DATA
+from preprocess.leaprig import GOLD_DATA, AC_BOTH, BLIND_BOTH
+from preprocess.new16mic import MIC16_DATA
 from preprocess.preproc_utils import fill_missing_tracks_SR, halfgaussian_filter
 from preprocess import visual_features, female_features
 
@@ -111,10 +111,10 @@ def get_features(DATA, expt_path, cop_start_frame):
 
 if __name__ == '__main__':
 
-    # DATA = WT_DATA
+    # DATA = GOLD_DATA
     # DATA = AC_BOTH
     DATA = BLIND_BOTH
-    # DATA = FRED_DATA
+    # DATA = MIC16_DATA
 
     BASE_FOLDER = f'../../data/{DATA.dataset}/'
     os.makedirs(BASE_FOLDER, exist_ok=True)

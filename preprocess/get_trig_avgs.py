@@ -18,7 +18,7 @@ from scipy.stats import zscore
 
 from trig_avg_utils import *
 # connected_components1d, merge_intervals, skip_intervals_too_close, get_nanstd_angle, get_nanmean_angle
-from leaprig import WT_DATA
+from leaprig import GOLD_DATA
 # from trig_avg_utils import split_name
 # from turning.feature_attrs import *
 
@@ -306,7 +306,7 @@ def plot_ETAs(event, ETAs, ETA_stds, ETA_sems, all_traces, plot_ETA_TRACES=False
     return
 
 
-DATA = WT_DATA
+DATA = GOLD_DATA
 
 if __name__ == '__main__':
 
