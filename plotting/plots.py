@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 from matplotlib.colors import ListedColormap, to_rgba
 from matplotlib.ticker import FixedLocator
+import matplotlib.ticker as ticker
 from matplotlib.patches import FancyArrowPatch, Rectangle
 from functools import reduce
 import seaborn as sns
@@ -54,6 +55,7 @@ mpl.rcParams['ytick.major.size'] = 4
 mpl.rcParams['xtick.direction'] = 'in'
 mpl.rcParams['ytick.direction'] = 'in'
 
+mpl.rcParams['axes.unicode_minus'] = False
 # -- Figure size --
 # plt.rcParams['figure.figsize'] = (6, 4)
 # plt.rcParams['figure.dpi'] = 300
@@ -385,7 +387,7 @@ def plot_filters_statewise(orig_weights, data_config, input_labels_list, aux_inp
         base_idx = n_feats
         s = 0
         for z in range(num_states):
-            print(z)
+            # print(z)
             if z in skip_states:
                 continue
             # if z == 0 and num_states > 1: continue
@@ -403,6 +405,7 @@ def plot_filters_statewise(orig_weights, data_config, input_labels_list, aux_inp
                 ax.set_title(f'State {z + 1}', color=COLORS[z])
             # if ax.get_subplotspec().is_first_col():
             #     ax.set_ylabel(f'{y_labels[_]}', color=EC)
+            ax.axvspan(-0.15, 0.025, color='gray', alpha=0.6, lw=0, zorder=10)  # last 150 ms: don't over-interpret
 
             for __ in only_plot_inputs:
                 if _ in directional_y_variables:
@@ -416,7 +419,8 @@ def plot_filters_statewise(orig_weights, data_config, input_labels_list, aux_inp
                 # print(__, "stim idx", stim, "base_idx", base_idx)
                 ax.plot(np.arange(-w[z, stim].shape[-1], 0)/data_config['orig_fps'], w[z, stim], linewidth=3, label=input_labels[__], color=input_label_colors[__])
                 ax.axhline(0, ls=':', c='k', lw=0.5)
-                ax.set_xticks([-w[0, stim].shape[-1]//data_config['orig_fps'], 0])
+                ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+                ax.xaxis.set_minor_locator(ticker.AutoMinorLocator(4))
                 ax.margins(y=0.05)
                 if ax.get_subplotspec().is_last_row():
                     ax.set_xlabel('Time (s)')
@@ -474,8 +478,9 @@ def plot_filters(orig_weights, data_config, y_labels, filesuffix, skip_states=[]
             #     ax.set_ylabel(f'{y_labels[_]}\nfilter amplitude (a.u.)', fontsize='x-small', color=EC)
 
             ax.axhline(0, ls=':', c='k', lw=0.5)
-            maxtime = w[0, stim].shape[-1]//data_config['orig_fps']
-            ax.set_xticks(np.linspace(-maxtime, 0, num=maxtime+1), labels=[-maxtime] + ['']*(maxtime-1) + [0])
+            ax.axvspan(-0.15, 0.025, color='gray', alpha=0.6, lw=0, zorder=10)  # last 150 ms: don't over-interpret
+            ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+            ax.xaxis.set_minor_locator(ticker.AutoMinorLocator(4))
             ax.margins(y=0.05)
             if ax.get_subplotspec().is_last_row():
                 ax.set_xlabel('Time (s)')
@@ -532,9 +537,12 @@ def plot_filters_separate_emissions(orig_weights, data_config, y_labels, input_l
             ax.set_title(input_labels[__])
 
             ax.axhline(0, ls=':', c='k', lw=0.5)
-            maxtime = weights_d[0, stim].shape[-1]//data_config['orig_fps']
-            n_ticks_inbetween_integers = 4
-            ax.set_xticks(np.linspace(-maxtime, 0, num=maxtime*n_ticks_inbetween_integers+1), labels=[-maxtime] + reduce(lambda x, i: x+i, [['']*(n_ticks_inbetween_integers-1) + [int(i)] for i in np.arange(-maxtime+1, 1)]))
+            ax.axvspan(-0.15, 0.025, color='gray', alpha=0.6, lw=0, zorder=10)  # last 150 ms: don't over-interpret
+            # maxtime = weights_d[0, stim].shape[-1]//data_config['orig_fps']
+            # n_ticks_inbetween_integers = 4
+            # ax.set_xticks(np.linspace(-maxtime, 0, num=maxtime*n_ticks_inbetween_integers+1), labels=[-maxtime] + reduce(lambda x, i: x+i, [['']*(n_ticks_inbetween_integers-1) + [int(i)] for i in np.arange(-maxtime+1, 1)]))
+            ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+            ax.xaxis.set_minor_locator(ticker.AutoMinorLocator(4))
             ax.margins(y=0.05)
             if saveindividual:
                 ax.yaxis.set_tick_params(labelleft=True)  # ensure ytick labels are shown
@@ -660,8 +668,9 @@ def plot_statetrans_filters_separate(orig_weights, data_config, input_list, inpu
 
             ax.set_title(input_labels[__])
             ax.axhline(0, ls=':', c='k', lw=0.5)
-            maxtime = weights_z_[0, stim].shape[-1]//data_config['orig_fps']
-            ax.set_xticks(np.linspace(-maxtime, 0, num=maxtime+1), labels=[-maxtime] + ['']*(maxtime-1) + [0])
+            ax.axvspan(-0.15, 0.025,color='gray', alpha=0.6, lw=0, zorder=10)  # last 150 ms: don't over-interpret
+            ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+            ax.xaxis.set_minor_locator(ticker.AutoMinorLocator(4))
             ax.margins(y=0.05)
             if saveindividual:
                 ax.yaxis.set_tick_params(labelleft=True)  # ensure ytick labels are shown
@@ -729,8 +738,9 @@ def plot_statetrans_filters_separate_individual(orig_weights, data_config, input
 
             ax.set_title(input_labels[__])
             ax.axhline(0, ls=':', c='k', lw=0.5)
-            maxtime = weights_z_[0, stim].shape[-1]//data_config['orig_fps']
-            ax.set_xticks(np.linspace(-maxtime, 0, num=maxtime+1), labels=[-maxtime] + ['']*(maxtime-1) + [0])
+            ax.axvspan(-0.15, 0.025,color='gray', alpha=0.6, lw=0, zorder=10)  # last 150 ms: don't over-interpret
+            ax.xaxis.set_major_locator(ticker.MultipleLocator(1))
+            ax.xaxis.set_minor_locator(ticker.AutoMinorLocator(4))
             ax.margins(y=0.05)
             ax.yaxis.set_tick_params(labelleft=True)  # ensure ytick labels are shown
             ax.set_xlabel('Time (s)')
